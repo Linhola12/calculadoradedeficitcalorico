@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Déficit Calórico</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+  h1 { color: #2c3e50; }
+  form { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 400px; margin-bottom: 20px;}
+  input, button { padding: 10px; margin: 5px 0; width: 100%; border-radius: 5px; border: 1px solid #ccc; }
+  button { background: #3498db; color: #fff; border: none; cursor: pointer; }
+  button:hover { background: #2980b9; }
+  #resultado { font-weight: bold; margin-top: 20px; }
+  .ad { margin: 20px 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Calculadora de Déficit Calórico</h1>
+
+<!-- Espacio para anuncios -->
+<div class="ad">
+  <!-- Aquí pegarás el script de Google AdSense -->
+  <!-- Ejemplo:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="TU-ID-DE-CLIENTE"
+       data-ad-slot="TU-ID-DE-ANUNCIO"
+       data-ad-format="auto"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+  -->
+</div>
+
+<form id="calcForm">
+  Peso (kg): <input type="number" id="peso" required><br>
+  Edad: <input type="number" id="edad" required><br>
+  Altura (cm): <input type="number" id="altura" required><br>
+  Tiempo para adelgazar (semanas): <input type="number" id="semanas" required><br>
+  Objetivo (kg a perder): <input type="number" id="objetivo" required><br>
+  <button type="button" onclick="calcularDeficit()">Calcular</button>
+</form>
+
+<p id="resultado"></p>
+
+<script>
+function calcularDeficit() {
+    let peso = parseFloat(document.getElementById('peso').value);
+    let edad = parseInt(document.getElementById('edad').value);
+    let altura = parseInt(document.getElementById('altura').value);
+    let semanas = parseInt(document.getElementById('semanas').value);
+    let objetivo = parseFloat(document.getElementById('objetivo').value);
+
+    if (!peso || !edad || !altura || !semanas || !objetivo) {
+        alert("Por favor, completa todos los campos.");
+        return;
+    }
+
+    let deficitTotal = objetivo * 7700; // kcal totales a perder
+    let deficitDiario = deficitTotal / (semanas * 7);
+
+    // Fórmula Mifflin-St Jeor (hombres por defecto)
+    let mantenimiento = 10*peso + 6.25*altura - 5*edad + 5;
+
+    let caloriasDiarias = mantenimiento - deficitDiario;
+
+    document.getElementById('resultado').innerText = 
+        `Debes reducir ≈ ${Math.round(deficitDiario)} kcal/día.\n` +
+        `Esto te deja unas ≈ ${Math.round(caloriasDiarias)} kcal diarias para comer.`;
+}
+</script>
+
+</body>
+</html>
